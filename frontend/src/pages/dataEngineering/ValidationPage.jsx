@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Card from '../../components/common/Card'
 import Badge from '../../components/common/Badge'
 import Button from '../../components/common/Button'
@@ -12,6 +13,8 @@ import { FiAlertCircle, FiCheckCircle, FiDownload, FiInfo, FiPlay, FiXCircle } f
 import { getStatusColor } from '../../utils/helpers'
 
 const ValidationPage = () => {
+  const [searchParams] = useSearchParams()
+  const queryDatasetId = searchParams.get('datasetId')
   const [datasets, setDatasets] = useState([])
   const [selectedDatasetId, setSelectedDatasetId] = useState('')
   const [report, setReport] = useState(null)
@@ -24,7 +27,8 @@ const ValidationPage = () => {
         const response = await datasetService.getDatasets()
         setDatasets(response.data || [])
         if (response.data?.length) {
-          const datasetId = response.data[0].id
+          const match = queryDatasetId && response.data.find(d => (d.id || d._id) === queryDatasetId)
+          const datasetId = match ? (match.id || match._id) : (response.data[0].id || response.data[0]._id)
           setSelectedDatasetId(datasetId)
           await fetchReport(datasetId)
         }

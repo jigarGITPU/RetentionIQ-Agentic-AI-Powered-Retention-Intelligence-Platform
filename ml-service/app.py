@@ -12,6 +12,7 @@ from routes.segmentation_routes import segmentation_bp
 from routes.prediction_routes import prediction_bp
 from routes.risk_routes import risk_bp
 from routes.evaluation_routes import evaluation_bp
+from routes.explainability_routes import explainability_bp
 
 def create_app():
     app = Flask(__name__)
@@ -34,6 +35,7 @@ def create_app():
     app.register_blueprint(prediction_bp, url_prefix='/api/prediction')
     app.register_blueprint(risk_bp, url_prefix='/api/risk')
     app.register_blueprint(evaluation_bp, url_prefix='/api/evaluation')
+    app.register_blueprint(explainability_bp, url_prefix='/api/explain')
 
     @app.errorhandler(Exception)
     def handle_exception(e):
@@ -43,4 +45,4 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
-    app.run(host='0.0.0.0', port=Config.PORT, debug=True)
+    app.run(host='0.0.0.0', port=Config.PORT, debug=False)

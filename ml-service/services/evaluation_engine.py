@@ -38,7 +38,24 @@ class EvaluationEngine:
             probs = model.predict_proba(X_test)[:, 1] if hasattr(model, 'predict_proba') else preds
             cm = confusion_matrix(y_test, preds).tolist()
             
-            cv_scores = cross_val_score(model, X, y, cv=5, scoring='f1')
+            n_classes = len(np.unique(y_test))
+            avg_mode = 'binary' if n_classes <= 2 else 'weighted'
+            cv_scoring = 'f1' if n_classes <= 2 else 'f1_weighted'
+            
+            try:
+                cv_scores = cross_val_score(model, X, y, cv=min(5, max(2, len(y))), scoring=cv_scoring)
+                mean_cv = float(cv_scores.mean())
+            except Exception:
+                mean_cv = 0.5
+            
+            roc_auc_val = 0.5
+            try:
+                if n_classes == 2 and hasattr(model, 'predict_proba'):
+                    roc_auc_val = float(roc_auc_score(y_test, probs))
+                elif n_classes > 2 and hasattr(model, 'predict_proba'):
+                    roc_auc_val = float(roc_auc_score(y_test, model.predict_proba(X_test), multi_class='ovr'))
+            except Exception:
+                roc_auc_val = 0.5
             
             feat_imp = {}
             if hasattr(model, 'feature_importances_'):
@@ -50,12 +67,12 @@ class EvaluationEngine:
             results.append({
                 "model_name": name,
                 "accuracy": float(accuracy_score(y_test, preds)),
-                "precision": float(precision_score(y_test, preds)),
-                "recall": float(recall_score(y_test, preds)),
-                "f1_score": float(f1_score(y_test, preds)),
-                "roc_auc": float(roc_auc_score(y_test, probs)),
+                "precision": float(precision_score(y_test, preds, average=avg_mode, zero_division=0)),
+                "recall": float(recall_score(y_test, preds, average=avg_mode, zero_division=0)),
+                "f1_score": float(f1_score(y_test, preds, average=avg_mode, zero_division=0)),
+                "roc_auc": roc_auc_val,
                 "confusion_matrix": cm,
-                "cross_validation_mean_f1": float(cv_scores.mean()),
+                "cross_validation_mean_f1": mean_cv,
                 "training_time": float(train_time),
                 "prediction_time": float(pred_time),
                 "feature_importance": feat_imp

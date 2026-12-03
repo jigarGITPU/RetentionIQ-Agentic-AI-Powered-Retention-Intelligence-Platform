@@ -1,0 +1,151 @@
+EmployeeID,Department,JobRole,Education,MonthlyIncome,YearsAtCompany,OverTime,PerformanceRating,Attrition
+EMP-2000,Research & Development,Manager,Bachelor,12196.0,2,Yes,3,No
+EMP-2001,Sales,Laboratory Technician,Doctor,12013.0,2,Yes,3,Yes
+EMP-2002,Research & Development,Research Scientist,Doctor,5026.0,5,Yes,3,Yes
+EMP-2003,Sales,Manager,High School,5304.0,11,No,3,No
+EMP-2004,Research & Development,Developer,High School,13292.0,16,Yes,3,Yes
+EMP-2005,Research & Development,Laboratory Technician,Doctor,12731.0,17,Yes,4,No
+EMP-2006,Human Resources,Manager,Bachelor,14306.0,15,No,3,No
+EMP-2007,Research & Development,Research Scientist,Master,12414.0,5,No,3,No
+EMP-2008,Research & Development,Developer,Doctor,8031.0,20,Yes,3,No
+EMP-2009,Human Resources,Research Scientist,Doctor,11734.0,17,No,4,No
+EMP-2010,Sales,Laboratory Technician,Bachelor,3174.0,5,Yes,4,Yes
+EMP-2011,Research & Development,Manager,Doctor,2964.0,11,Yes,3,Yes
+EMP-2012,Human Resources,Research Scientist,Doctor,3830.0,20,No,3,Yes
+EMP-2013,Sales,Laboratory Technician,Bachelor,3244.0,11,Yes,3,No
+EMP-2014,Research & Development,Developer,Doctor,13009.0,6,No,3,No
+EMP-2015,Research & Development,Manager,High School,11949.0,13,No,4,No
+EMP-2016,Research & Development,Manager,High School,6836.0,20,No,3,No
+EMP-2017,Sales,Laboratory Technician,High School,13168.0,10,No,4,Yes
+EMP-2018,Sales,Manager,High School,5953.0,19,Yes,4,No
+EMP-2019,Research & Development,Developer,Doctor,11873.0,11,No,3,No
+EMP-2020,Research & Development,Developer,Master,9325.0,17,No,4,No
+EMP-2021,Sales,Manager,High School,12627.0,17,Yes,3,No
+EMP-2022,Human Resources,Research Scientist,High School,12969.0,18,Yes,3,No
+EMP-2023,Sales,Research Scientist,Doctor,2996.0,16,No,4,Yes
+EMP-2024,Human Resources,Developer,Doctor,10659.0,19,Yes,4,No
+EMP-2025,Human Resources,Research Scientist,Bachelor,12775.0,10,No,4,No
+EMP-2026,Human Resources,Laboratory Technician,High School,11438.0,16,No,3,No
+EMP-2027,Research & Development,Sales Executive,Bachelor,7245.0,1,Yes,3,No
+EMP-2028,Research & Development,Manager,High School,13017.0,12,Yes,4,No
+EMP-2029,Human Resources,Laboratory Technician,Master,,11,No,4,No
+EMP-2030,Human Resources,Developer,Doctor,10412.0,4,No,3,No
+EMP-2031,Human Resources,Sales Executive,Doctor,6512.0,14,Yes,4,Yes
+EMP-2032,Sales,Developer,Bachelor,13722.0,19,Yes,4,No
+EMP-2033,Research & Development,Sales Executive,Bachelor,9153.0,10,No,4,No
+EMP-2034,Human Resources,Laboratory Technician,Doctor,7373.0,1,No,4,No
+EMP-2035,Human Resources,Sales Executive,Doctor,9930.0,20,No,4,No
+EMP-2036,Sales,Research Scientist,Doctor,3695.0,16,Yes,3,No
+EMP-2037,Research & Development,Laboratory Technician,High School,13782.0,9,No,4,No
+EMP-2038,Human Resources,Manager,High School,3481.0,19,Yes,4,Yes
+EMP-2039,Research & Development,Developer,Master,5089.0,19,Yes,3,No
+EMP-2040,Human Resources,Research Scientist,High School,9702.0,8,Yes,4,No
+EMP-2041,Sales,Manager,Doctor,9309.0,2,No,3,Yes
+EMP-2042,Sales,Sales Executive,High School,10433.0,19,No,3,No
+EMP-2043,Research & Development,Research Scientist,Bachelor,10109.0,16,Yes,4,Yes
+EMP-2044,Sales,Manager,Doctor,5842.0,6,Yes,3,Yes
+EMP-2045,Research & Development,Laboratory Technician,High School,8073.0,17,No,4,No
+EMP-2046,Human Resources,Sales Executive,Doctor,12439.0,20,No,3,No
+EMP-2047,Sales,Manager,Bachelor,4853.0,13,Yes,4,No
+EMP-2048,Human Resources,Sales Executive,Bachelor,7621.0,5,No,4,No
+EMP-2049,Human Resources,Manager,High School,14269.0,8,No,3,No
+EMP-2050,Sales,Developer,Doctor,7731.0,2,No,4,No
+EMP-2051,Sales,Laboratory Technician,Master,14529.0,19,No,3,No
+EMP-2052,Sales,Research Scientist,Bachelor,8158.0,4,Yes,4,No
+EMP-2053,Human Resources,Manager,Master,9032.0,7,No,3,No
+EMP-2054,Research & Development,Sales Executive,High School,4642.0,1,No,4,No
+EMP-2055,Research & Development,Laboratory Technician,Bachelor,14962.0,15,Yes,3,No
+EMP-2056,Human Resources,Research Scientist,Master,8570.0,11,Yes,4,No
+EMP-2057,Human Resources,Sales Executive,Bachelor,10937.0,14,Yes,4,No
+EMP-2058,Human Resources,Laboratory Technician,Master,11702.0,5,No,3,No
+EMP-2059,Sales,Sales Executive,Doctor,4239.0,14,No,3,No
+EMP-2060,Research & Development,Laboratory Technician,Doctor,7728.0,7,Yes,3,No
+EMP-2061,Research & Development,Research Scientist,High School,6460.0,14,No,4,No
+EMP-2062,Research & Development,Research Scientist,Bachelor,10142.0,17,No,4,No
+EMP-2063,Research & Development,Sales Executive,Master,4507.0,20,Yes,3,Yes
+EMP-2064,Research & Development,Laboratory Technician,High School,6882.0,16,No,3,No
+EMP-2065,Research & Development,Manager,Doctor,9866.0,2,No,3,No
+EMP-2066,Human Resources,Research Scientist,Doctor,6561.0,5,Yes,3,No
+EMP-2067,Human Resources,Manager,High School,4808.0,17,Yes,4,No
+EMP-2068,Sales,Manager,Bachelor,4086.0,7,Yes,3,No
+EMP-2069,Human Resources,Developer,Master,3329.0,18,No,4,Yes
+EMP-2070,Human Resources,Sales Executive,Doctor,7254.0,11,Yes,4,No
+EMP-2071,Research & Development,Sales Executive,High School,,16,No,3,No
+EMP-2072,Sales,Sales Executive,Doctor,12582.0,17,No,3,No
+EMP-2073,Research & Development,Laboratory Technician,Doctor,9350.0,13,No,3,No
+EMP-2074,Sales,Research Scientist,Master,6567.0,11,No,3,No
+EMP-2075,Human Resources,Research Scientist,Bachelor,5116.0,6,Yes,4,No
+EMP-2076,Human Resources,Developer,Bachelor,7864.0,15,Yes,3,Yes
+EMP-2077,Research & Development,Developer,Master,11964.0,18,Yes,3,No
+EMP-2078,Research & Development,Developer,High School,14314.0,11,No,4,No
+EMP-2079,Research & Development,Manager,High School,7623.0,18,No,3,No
+EMP-2080,Human Resources,Sales Executive,Bachelor,5610.0,12,Yes,4,Yes
+EMP-2081,Human Resources,Laboratory Technician,Doctor,5110.0,9,Yes,4,Yes
+EMP-2082,Human Resources,Research Scientist,Doctor,10663.0,20,Yes,4,Yes
+EMP-2083,Sales,Laboratory Technician,High School,10933.0,16,Yes,4,Yes
+EMP-2084,Research & Development,Sales Executive,Master,10148.0,7,Yes,4,No
+EMP-2085,Sales,Sales Executive,Doctor,10671.0,8,Yes,4,No
+EMP-2086,Human Resources,Research Scientist,High School,7555.0,9,No,4,No
+EMP-2087,Human Resources,Manager,Master,10648.0,18,No,4,No
+EMP-2088,Sales,Developer,Bachelor,2879.0,10,Yes,4,Yes
+EMP-2089,Research & Development,Manager,Master,3975.0,8,Yes,4,Yes
+EMP-2090,Research & Development,Sales Executive,Bachelor,8942.0,10,No,3,No
+EMP-2091,Human Resources,Sales Executive,High School,10781.0,10,Yes,4,No
+EMP-2092,Human Resources,Manager,Master,9991.0,7,No,4,No
+EMP-2093,Human Resources,Developer,High School,,16,Yes,3,Yes
+EMP-2094,Research & Development,Developer,Bachelor,6024.0,11,No,4,No
+EMP-2095,Sales,Sales Executive,Doctor,12057.0,16,Yes,4,No
+EMP-2096,Human Resources,Developer,Doctor,8281.0,12,No,4,No
+EMP-2097,Human Resources,Developer,Bachelor,3297.0,18,No,3,No
+EMP-2098,Sales,Research Scientist,Doctor,3328.0,9,Yes,3,Yes
+EMP-2099,Research & Development,Research Scientist,Doctor,7109.0,10,No,3,No
+EMP-2100,Human Resources,Laboratory Technician,Master,,4,No,3,No
+EMP-2101,Research & Development,Manager,Master,12289.0,19,Yes,4,No
+EMP-2102,Human Resources,Sales Executive,Doctor,13219.0,18,No,4,No
+EMP-2103,Research & Development,Developer,Master,13518.0,13,No,4,No
+EMP-2104,Sales,Laboratory Technician,Bachelor,10210.0,13,Yes,3,Yes
+EMP-2105,Human Resources,Research Scientist,Master,7181.0,12,Yes,3,No
+EMP-2106,Human Resources,Developer,Master,11293.0,5,Yes,4,No
+EMP-2107,Human Resources,Manager,Master,2633.0,10,Yes,3,No
+EMP-2108,Human Resources,Research Scientist,High School,4261.0,2,No,4,No
+EMP-2109,Human Resources,Sales Executive,Bachelor,9560.0,10,No,3,No
+EMP-2110,Sales,Developer,Doctor,4694.0,3,Yes,4,Yes
+EMP-2111,Human Resources,Laboratory Technician,Doctor,6833.0,12,Yes,4,No
+EMP-2112,Human Resources,Sales Executive,High School,14419.0,15,Yes,4,No
+EMP-2113,Research & Development,Developer,Master,8492.0,9,No,4,No
+EMP-2114,Human Resources,Developer,Bachelor,9106.0,16,Yes,4,Yes
+EMP-2115,Research & Development,Developer,Bachelor,8495.0,7,No,4,No
+EMP-2116,Sales,Developer,Doctor,3241.0,7,No,3,Yes
+EMP-2117,Research & Development,Developer,High School,9063.0,18,Yes,4,Yes
+EMP-2118,Research & Development,Sales Executive,High School,3338.0,9,Yes,3,Yes
+EMP-2119,Sales,Manager,High School,11843.0,18,No,3,No
+EMP-2120,Sales,Manager,High School,11704.0,9,No,4,No
+EMP-2121,Research & Development,Sales Executive,Bachelor,5689.0,5,No,3,No
+EMP-2122,Research & Development,Manager,Master,8439.0,4,No,3,No
+EMP-2123,Sales,Laboratory Technician,Doctor,11564.0,20,No,3,No
+EMP-2124,Sales,Laboratory Technician,Bachelor,7228.0,19,No,3,No
+EMP-2125,Sales,Sales Executive,High School,3704.0,8,Yes,3,Yes
+EMP-2126,Sales,Laboratory Technician,High School,8829.0,8,Yes,3,No
+EMP-2127,Sales,Sales Executive,Doctor,10761.0,2,No,4,Yes
+EMP-2128,Research & Development,Laboratory Technician,Master,9878.0,17,Yes,3,Yes
+EMP-2129,Sales,Research Scientist,Master,11508.0,8,Yes,3,No
+EMP-2130,Human Resources,Sales Executive,Master,7082.0,8,No,3,No
+EMP-2131,Human Resources,Developer,High School,12711.0,2,Yes,3,Yes
+EMP-2132,Human Resources,Laboratory Technician,Bachelor,13647.0,4,Yes,3,No
+EMP-2133,Human Resources,Research Scientist,Bachelor,12511.0,14,Yes,3,No
+EMP-2134,Sales,Sales Executive,Master,4446.0,11,Yes,4,No
+EMP-2135,Human Resources,Laboratory Technician,Doctor,4608.0,16,No,4,No
+EMP-2136,Research & Development,Developer,Master,4084.0,4,No,3,No
+EMP-2137,Human Resources,Laboratory Technician,Master,8953.0,5,No,4,No
+EMP-2138,Sales,Research Scientist,Doctor,8614.0,1,No,4,No
+EMP-2139,Human Resources,Manager,Master,8055.0,18,Yes,3,No
+EMP-2140,Research & Development,Manager,Doctor,11639.0,6,Yes,3,No
+EMP-2141,Sales,Research Scientist,Doctor,8490.0,14,No,4,No
+EMP-2142,Sales,Research Scientist,Bachelor,14869.0,16,No,3,No
+EMP-2143,Sales,Sales Executive,Doctor,4863.0,16,Yes,3,No
+EMP-2144,Human Resources,Manager,Master,,7,No,4,No
+EMP-2145,Human Resources,Sales Executive,Doctor,12370.0,10,Yes,4,No
+EMP-2146,Sales,Laboratory Technician,Master,10841.0,11,Yes,3,No
+EMP-2147,Human Resources,Research Scientist,Doctor,9076.0,10,Yes,4,No
+EMP-2148,Research & Development,Sales Executive,Bachelor,10693.0,2,No,3,No
+EMP-2149,Sales,Research Scientist,Master,3159.0,3,Yes,3,Yes

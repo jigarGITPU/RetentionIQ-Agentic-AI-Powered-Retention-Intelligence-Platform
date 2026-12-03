@@ -79,8 +79,10 @@ export const AuthProvider = ({ children }) => {
     }
 
     const response = await authService.register(payload)
-    persistSession(response.data.token, response.data.user)
-    return response.data.user
+    if (response.data?.token && response.data?.user) {
+      persistSession(response.data.token, response.data.user)
+    }
+    return response.data
   }
 
   const logout = async () => {

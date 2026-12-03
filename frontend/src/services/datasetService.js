@@ -75,5 +75,16 @@ export const datasetService = {
       ...response,
       data: response.data.data
     }
+  },
+
+  getPipelineStatus: async (id) => {
+    const response = await api.get(`/datasets/${id}/pipeline-status`)
+    return response.data
+  },
+
+  triggerPipeline: async (id) => {
+    const response = await api.post(`/datasets/${id}/run-pipeline`)
+    return response.data
   }
 }
+

@@ -3,7 +3,11 @@ const SchemaMappingReport = require('../models/SchemaMappingReport');
 const ActivityLog = require('../models/ActivityLog');
 const asyncHandler = require('../utils/asyncHandler');
 const { callMLService } = require('../services/ml/mlServiceClient');
-const { EXPECTED_SCHEMAS } = require('../../frontend/src/utils/constants.js').default || {
+
+// Expected schema columns per retention domain
+// These are intentionally duplicated here so the backend has no runtime
+// dependency on the frontend source tree (prevents ESM/CJS conflicts).
+const EXPECTED_SCHEMAS = {
   customer: ['CustomerID', 'Gender', 'Age', 'Tenure', 'MonthlyCharges', 'Contract', 'Email', 'Phone', 'Churn'],
   employee: ['EmployeeID', 'Department', 'JobRole', 'Education', 'MonthlyIncome', 'YearsAtCompany', 'OverTime', 'PerformanceRating', 'Attrition']
 };
@@ -12,6 +16,7 @@ const DOMAIN_TARGETS = {
   customer: ['CustomerID', 'Gender', 'Age', 'Tenure', 'MonthlyCharges', 'Contract', 'Email', 'Phone', 'Churn'],
   employee: ['EmployeeID', 'Department', 'JobRole', 'Education', 'MonthlyIncome', 'YearsAtCompany', 'OverTime', 'PerformanceRating', 'Attrition']
 };
+
 
 exports.runSchemaMapping = asyncHandler(async (req, res) => {
   const dataset = await Dataset.findById(req.params.datasetId);

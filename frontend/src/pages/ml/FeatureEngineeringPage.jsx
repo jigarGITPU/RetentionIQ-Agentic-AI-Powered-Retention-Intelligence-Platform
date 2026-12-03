@@ -51,6 +51,22 @@ const FeatureEngineeringPage = () => {
     }
   };
 
+  const handleDownloadDataset = async () => {
+    if (!selectedDataset) return;
+    try {
+      const response = await featureService.downloadEngineered(selectedDataset);
+      const blob = new Blob([response.data]);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `engineered_dataset_${selectedDataset}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      addToast('Failed to download engineered dataset', 'error');
+    }
+  };
+
   const handleDownloadReport = () => {
     if (!report) return;
     const datasetObj = datasets.find(d => d.id === selectedDataset);
@@ -70,7 +86,8 @@ const FeatureEngineeringPage = () => {
           op.column,
           op.details
         ])
-      }]
+      }],
+      recommendations: report.recommendations || []
     });
   };
 
@@ -188,8 +205,21 @@ const FeatureEngineeringPage = () => {
             </div>
           </Card>
 
+          {(report.recommendations || []).length > 0 && (
+            <Card title="Processing Log">
+              <ul className="space-y-2">
+                {report.recommendations.map((rec, idx) => (
+                  <li key={idx} className="flex items-start">
+                    <FiCheckCircle className="mt-0.5 mr-2 text-success-500 flex-shrink-0" size={14} />
+                    <span className="text-sm text-slate-700">{rec}</span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
+
           <div className="flex space-x-4">
-            <Button variant="outline" icon={FiDownload}>
+            <Button variant="outline" icon={FiDownload} onClick={handleDownloadDataset}>
               Download Engineered Dataset
             </Button>
             <Button variant="outline" icon={FiDownload} onClick={handleDownloadReport}>

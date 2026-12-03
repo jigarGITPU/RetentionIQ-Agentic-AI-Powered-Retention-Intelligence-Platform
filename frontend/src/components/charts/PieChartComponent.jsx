@@ -1,3 +1,4 @@
+import React from 'react';
 import {
   PieChart,
   Pie,
@@ -9,15 +10,18 @@ import {
 import { CHART_COLORS } from '../../utils/constants';
 
 const defaultColors = [
-  CHART_COLORS.primary,
-  CHART_COLORS.secondary,
-  CHART_COLORS.success,
-  CHART_COLORS.warning,
-  CHART_COLORS.danger,
+  CHART_COLORS?.primary || '#6366f1',
+  CHART_COLORS?.secondary || '#06b6d4',
+  CHART_COLORS?.success || '#10b981',
+  CHART_COLORS?.warning || '#f59e0b',
+  CHART_COLORS?.danger || '#ef4444',
+  '#8b5cf6',
+  '#ec4899',
+  '#14b8a6'
 ];
 
 const PieChartComponent = ({
-  data,
+  data = [],
   dataKey = 'value',
   nameKey = 'name',
   height = 300,
@@ -25,12 +29,22 @@ const PieChartComponent = ({
   donut = true,
   centerLabel
 }) => {
+  const chartData = Array.isArray(data) ? data : [];
+
+  if (chartData.length === 0) {
+    return (
+      <div style={{ height: height, width: '100%' }} className="flex items-center justify-center text-slate-400 text-sm">
+        No data available to display
+      </div>
+    );
+  }
+
   return (
     <div style={{ height: height, width: '100%', position: 'relative' }}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
-            data={data}
+            data={chartData}
             innerRadius={donut ? '60%' : 0}
             outerRadius="80%"
             paddingAngle={donut ? 5 : 0}
@@ -38,7 +52,7 @@ const PieChartComponent = ({
             nameKey={nameKey}
             stroke="none"
           >
-            {data.map((entry, index) => (
+            {chartData.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={colors[index % colors.length]} />
             ))}
           </Pie>

@@ -262,7 +262,8 @@ exports.uploadDataset = asyncHandler(async (req, res) => {
   const ext = path.extname(req.file.originalname).toLowerCase();
   const fileType = ext === '.csv' ? 'csv' : 'xlsx';
   const tags = parseTags(req.body.tags);
-  const domain = ['customer', 'employee'].includes(retentionType) ? retentionType : 'customer';
+  const rType = (retentionType || req.body.domain || '').toLowerCase().trim();
+  const domain = ['customer', 'employee'].includes(rType) ? rType : 'customer';
 
   let metadata = {
     rows: 0,
@@ -290,27 +291,119 @@ exports.uploadDataset = asyncHandler(async (req, res) => {
     fileType,
     mimeType: req.file.mimetype,
     uploadedBy: req.user.id,
+    organizationId: req.user.organizationId || 'default_org',
+    ownerId: req.user.id,
     metadata,
     tags,
     retentionType: domain,
     analysisName: analysisName || name,
     analysisDescription: analysisDescription || description || '',
-    analysisStatus: 'created',
-    currentPhase: 'upload',
+    analysisStatus: 'in_progress',
+    currentPhase: 'ingestion',
     analysisCreatedDate: new Date(),
-    status: 'uploaded',
+    status: 'processing',
+    pipeline: {
+      overall: 'processing',
+      currentStage: 'ingestion',
+      progress: 5,
+      startedAt: new Date()
+    },
     processingHistory: [{
       action: 'upload',
-      details: `${domain === 'employee' ? 'Employee' : 'Customer'} retention dataset uploaded successfully`,
+      details: `${domain === 'employee' ? 'Employee' : 'Customer'} retention dataset uploaded successfully. Background pipeline started.`,
       performedBy: req.user.id
     }]
   });
+
+  // Automatically enqueue the 16-stage pipeline
+  const { enqueuePipelineJob } = require('../services/queue/queueService');
+  let jobInfo = { jobId: null, mode: 'sync' };
+  try {
+    jobInfo = await enqueuePipelineJob(dataset._id, { userId: req.user.id });
+    if (jobInfo.jobId) {
+      await Dataset.findByIdAndUpdate(dataset._id, { 'pipeline.jobId': jobInfo.jobId });
+    }
+  } catch (queueErr) {
+    console.warn(`[Upload] Queue enqueue warning: ${queueErr.message}`);
+  }
 
   const populatedDataset = await Dataset.findById(dataset._id).populate('uploadedBy', 'fullName username email');
 
   res.status(201).json({
     success: true,
-    data: formatDatasetResponse(populatedDataset)
+    data: {
+      ...formatDatasetResponse(populatedDataset),
+      jobInfo
+    }
+  });
+});
+
+exports.getPipelineStatus = asyncHandler(async (req, res) => {
+  const dataset = await Dataset.findById(req.params.id);
+  if (!dataset || !dataset.isActive) {
+    return res.status(404).json({ success: false, message: 'Dataset not found' });
+  }
+
+  if (dataset.uploadedBy.toString() !== req.user.id && req.user.role !== 'admin') {
+    return res.status(403).json({ success: false, message: 'Not authorized' });
+  }
+
+  const { PIPELINE_STAGES } = require('../services/pipeline/pipelineOrchestrator');
+  const pipeline = dataset.pipeline || {};
+  const stages = pipeline.stages || {};
+
+  const stageList = PIPELINE_STAGES.map(s => {
+    const stageData = stages[s.key] || {};
+    return {
+      key: s.key,
+      label: s.label,
+      weight: s.weight,
+      status: stageData.status || 'pending',
+      startedAt: stageData.startedAt || null,
+      completedAt: stageData.completedAt || null,
+      durationMs: stageData.durationMs || null,
+      error: stageData.error || null
+    };
+  });
+
+  res.status(200).json({
+    success: true,
+    data: {
+      datasetId: dataset._id,
+      datasetName: dataset.name,
+      retentionType: dataset.retentionType,
+      status: dataset.status,
+      overall: pipeline.overall || (dataset.status === 'scored' ? 'completed' : 'pending'),
+      currentStage: pipeline.currentStage || (dataset.status === 'scored' ? 'complete' : 'ingestion'),
+      progress: pipeline.progress !== undefined ? pipeline.progress : (dataset.status === 'scored' ? 100 : 0),
+      jobId: pipeline.jobId || null,
+      startedAt: pipeline.startedAt || null,
+      completedAt: pipeline.completedAt || null,
+      stages: stageList
+    }
+  });
+});
+
+exports.triggerPipeline = asyncHandler(async (req, res) => {
+  const dataset = await Dataset.findById(req.params.id);
+  if (!dataset || !dataset.isActive) {
+    return res.status(404).json({ success: false, message: 'Dataset not found' });
+  }
+
+  if (dataset.uploadedBy.toString() !== req.user.id && req.user.role !== 'admin') {
+    return res.status(403).json({ success: false, message: 'Not authorized' });
+  }
+
+  const { enqueuePipelineJob } = require('../services/queue/queueService');
+  const jobInfo = await enqueuePipelineJob(dataset._id, { userId: req.user.id });
+
+  res.status(200).json({
+    success: true,
+    message: 'Pipeline triggered successfully',
+    data: {
+      datasetId: dataset._id,
+      jobInfo
+    }
   });
 });
 

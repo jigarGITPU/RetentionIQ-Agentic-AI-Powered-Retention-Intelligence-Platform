@@ -18,7 +18,7 @@ const UserSchema = new mongoose.Schema({
     lowercase: true,
     minlength: 3,
     maxlength: 30,
-    match: [/^[a-z0-9._-]+$/, 'Username can only contain letters, numbers, dots, underscores, and hyphens']
+    match: [/^[a-zA-Z0-9._-]+$/, 'Username can only contain letters, numbers, dots, underscores, and hyphens']
   },
   email: {
     type: String,
@@ -48,13 +48,46 @@ const UserSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['user', 'admin'],
+    enum: ['user', 'admin', 'hr_specialist', 'hr_admin', 'analyst', 'viewer'],
     default: 'user'
+  },
+  organizationId: {
+    type: String,
+    default: 'default_org',
+    index: true,
+    trim: true
   },
   isActive: {
     type: Boolean,
     default: true
   },
+  status: {
+    type: String,
+    enum: ['PENDING_ADMIN_APPROVAL', 'APPROVED_OTP_PENDING', 'ACTIVE', 'REJECTED'],
+    default: 'ACTIVE',
+    index: true
+  },
+  otpHash: {
+    type: String,
+    select: false
+  },
+  otpExpiresAt: Date,
+  otpAttempts: {
+    type: Number,
+    default: 0
+  },
+  otpLastSentAt: Date,
+  approvedAt: Date,
+  approvedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  rejectedAt: Date,
+  rejectedBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User'
+  },
+  rejectionReason: String,
   resetPasswordToken: String,
   resetPasswordExpire: Date
 }, {
@@ -71,9 +104,17 @@ UserSchema.pre('save', async function() {
 });
 
 UserSchema.methods.getSignedJwtToken = function() {
-  return jwt.sign({ id: this._id, role: this.role }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRE
-  });
+  return jwt.sign(
+    {
+      id: this._id,
+      role: this.role,
+      organizationId: this.organizationId || 'default_org'
+    },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: process.env.JWT_EXPIRE || '7d'
+    }
+  );
 };
 
 UserSchema.methods.matchPassword = async function(enteredPassword) {

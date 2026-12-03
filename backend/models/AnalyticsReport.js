@@ -6,9 +6,12 @@ const AnalyticsReportSchema = new mongoose.Schema({
   retentionType: { type: String },
   summaryStats: { type: mongoose.Schema.Types.Mixed },
   correlations: { type: mongoose.Schema.Types.Mixed },
+  correlationHighlights: { type: mongoose.Schema.Types.Mixed },
   distributions: { type: mongoose.Schema.Types.Mixed },
   categoricalAnalysis: { type: mongoose.Schema.Types.Mixed },
   numericAnalysis: { type: mongoose.Schema.Types.Mixed },
+  outlierAnalysis: { type: mongoose.Schema.Types.Mixed },
+  featureRelationships: [{ type: mongoose.Schema.Types.Mixed }],
   businessInsights: [{ type: String }],
   trendAnalysis: { type: mongoose.Schema.Types.Mixed },
   summary: {

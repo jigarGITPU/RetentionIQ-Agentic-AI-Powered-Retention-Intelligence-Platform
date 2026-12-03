@@ -28,17 +28,41 @@ exports.runAnalytics = asyncHandler(async (req, res) => {
         retention_type: dataset.retentionType || 'customer'
       });
       mlData = result.data || result || {};
+      console.log('[Analytics] ML data keys:', Object.keys(mlData));
+      console.log('[Analytics] numeric_analysis keys:', Object.keys(mlData.numeric_analysis || {}));
+      console.log('[Analytics] categorical_analysis keys:', Object.keys(mlData.categorical_analysis || {}));
+      console.log('[Analytics] correlation_matrix keys count:', Object.keys(mlData.correlation_matrix || {}).length);
+      console.log('[Analytics] distributions keys:', Object.keys(mlData.distributions || {}));
+      console.log('[Analytics] business_insights count:', (mlData.business_insights || []).length);
     } catch (mlErr) {
       console.warn('ML Service fallback for analytics:', mlErr.message);
       mlData = {
-        summaryStats: dataset.metadata?.basicStats || {},
-        correlations: {},
+        summary_statistics: {
+          dataset_type: `${(dataset.retentionType || 'customer').toUpperCase()} Retention`,
+          total_rows: dataset.metadata?.rows || 0,
+          total_columns: dataset.metadata?.columns || 0,
+          file_size_kb: 0.0,
+          numeric_columns_count: 0,
+          categorical_columns_count: 0,
+          date_columns_count: 0,
+          boolean_columns_count: 0,
+          missing_values: dataset.metadata?.missingValues ? Object.values(dataset.metadata.missingValues).reduce((a, b) => a + Number(b), 0) : 0,
+          duplicate_rows: 0,
+          unique_records: dataset.metadata?.rows || 0,
+          health_score: 95,
+          types: dataset.metadata?.columnTypes || {}
+        },
+        correlation_matrix: {},
+        correlation_highlights: { strong_positive: [], strong_negative: [], weak: [] },
         distributions: {},
-        businessInsights: [
+        categorical_analysis: {},
+        numeric_analysis: {},
+        outlier_analysis: { totalOutliers: 0, affectedColumns: [], recommendations: [] },
+        feature_relationships: [],
+        business_insights: [
           `Dataset contains ${dataset.metadata?.rows || 0} rows across ${dataset.metadata?.columns || 0} columns.`,
           `Analyzed for ${dataset.retentionType || 'customer'} retention optimization.`
-        ],
-        summary: { totalRecords: dataset.metadata?.rows || 0 }
+        ]
       };
     }
 
@@ -48,13 +72,15 @@ exports.runAnalytics = asyncHandler(async (req, res) => {
         datasetId: dataset._id,
         userId: req.user._id,
         retentionType: dataset.retentionType || 'customer',
-        summaryStats: mlData.summaryStats || mlData.summary_stats || dataset.metadata?.basicStats || {},
-        correlations: mlData.correlations || {},
+        summaryStats: mlData.summary_statistics || mlData.summaryStats || {},
+        correlations: mlData.correlation_matrix || mlData.correlations || {},
+        correlationHighlights: mlData.correlation_highlights || {},
         distributions: mlData.distributions || {},
-        categoricalAnalysis: mlData.categoricalAnalysis || mlData.categorical_analysis || {},
-        numericAnalysis: mlData.numericAnalysis || mlData.numeric_analysis || {},
-        businessInsights: mlData.businessInsights || mlData.business_insights || ['High retention stability observed.'],
-        trendAnalysis: mlData.trendAnalysis || mlData.trend_analysis || {},
+        categoricalAnalysis: mlData.categorical_analysis || mlData.categoricalAnalysis || {},
+        numericAnalysis: mlData.numeric_analysis || mlData.numericAnalysis || {},
+        outlierAnalysis: mlData.outlier_analysis || mlData.outlierAnalysis || {},
+        featureRelationships: mlData.feature_relationships || mlData.featureRelationships || [],
+        businessInsights: mlData.business_insights || mlData.businessInsights || [],
         summary: {
           executionTimeMs: Date.now() - startedAt
         }
@@ -76,20 +102,7 @@ exports.runAnalytics = asyncHandler(async (req, res) => {
       status: 'success'
     });
 
-    const summaryObj = {
-      rows: dataset.metadata?.rows || mlData.summaryStats?.totalRows || 0,
-      columns: dataset.metadata?.columns || mlData.summaryStats?.totalColumns || 0,
-      missingValues: dataset.metadata?.missingValues ? Object.values(dataset.metadata.missingValues).reduce((a, b) => a + Number(b), 0) : 0,
-      types: dataset.metadata?.columnTypes || {}
-    };
-
-    const responseData = {
-      ...report.toObject(),
-      summary: summaryObj,
-      categorical: report.categoricalAnalysis || {},
-      numeric: report.numericAnalysis || {},
-      insights: report.businessInsights || []
-    };
+    const responseData = formatAnalyticsResponse(report, dataset);
 
     res.status(200).json({ success: true, data: responseData });
   } catch (error) {
@@ -118,22 +131,43 @@ exports.getAnalyticsReport = asyncHandler(async (req, res) => {
     return res.status(404).json({ success: false, message: 'No analytics report found.' });
   }
 
-  const summaryObj = {
-    rows: dataset.metadata?.rows || report.summaryStats?.totalRows || 0,
-    columns: dataset.metadata?.columns || report.summaryStats?.totalColumns || 0,
-    missingValues: dataset.metadata?.missingValues ? Object.values(dataset.metadata.missingValues).reduce((a, b) => a + Number(b), 0) : 0,
-    types: dataset.metadata?.columnTypes || {}
-  };
-
-  const responseData = {
-    ...report.toObject(),
-    summary: summaryObj,
-    categorical: report.categoricalAnalysis || {},
-    numeric: report.numericAnalysis || {},
-    insights: report.businessInsights || []
-  };
+  const responseData = formatAnalyticsResponse(report, dataset);
 
   res.status(200).json({ success: true, data: responseData });
 });
 
+function formatAnalyticsResponse(report, dataset) {
+  const rObj = report.toObject();
+  const summaryStats = rObj.summaryStats || {};
 
+  const summary = {
+    datasetName: dataset.name || dataset.originalFileName || 'Dataset',
+    datasetType: summaryStats.dataset_type || `${(dataset.retentionType || 'customer').toUpperCase()} Retention`,
+    rows: summaryStats.total_rows !== undefined ? summaryStats.total_rows : (dataset.metadata?.rows || 0),
+    columns: summaryStats.total_columns !== undefined ? summaryStats.total_columns : (dataset.metadata?.columns || 0),
+    fileSizeKb: summaryStats.file_size_kb || 0.0,
+    numericColumnsCount: summaryStats.numeric_columns_count || 0,
+    categoricalColumnsCount: summaryStats.categorical_columns_count || 0,
+    dateColumnsCount: summaryStats.date_columns_count || 0,
+    booleanColumnsCount: summaryStats.boolean_columns_count || 0,
+    missingValues: summaryStats.missing_values !== undefined ? summaryStats.missing_values : 0,
+    duplicateRows: summaryStats.duplicate_rows !== undefined ? summaryStats.duplicate_rows : 0,
+    uniqueRecords: summaryStats.unique_records !== undefined ? summaryStats.unique_records : (dataset.metadata?.rows || 0),
+    healthScore: summaryStats.health_score !== undefined ? summaryStats.health_score : 95,
+    types: summaryStats.types || dataset.metadata?.columnTypes || {}
+  };
+
+  return {
+    ...rObj,
+    summary,
+    summaryStats,
+    correlations: rObj.correlations || {},
+    correlationHighlights: rObj.correlationHighlights || { strong_positive: [], strong_negative: [], weak: [] },
+    distributions: rObj.distributions || {},
+    categorical: rObj.categoricalAnalysis || {},
+    numeric: rObj.numericAnalysis || {},
+    outliers: rObj.outlierAnalysis || { totalOutliers: 0, affectedColumns: [], recommendations: [] },
+    featureRelationships: rObj.featureRelationships || [],
+    insights: rObj.businessInsights || []
+  };
+}

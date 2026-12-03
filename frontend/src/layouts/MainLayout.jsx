@@ -33,7 +33,10 @@ import {
   FiSliders,
   FiLayers,
   FiAward,
-  FiAlertTriangle
+  FiAlertTriangle,
+  FiShield,
+  FiCompass,
+  FiSend
 } from 'react-icons/fi';
 import Dropdown from '../components/common/Dropdown';
 
@@ -43,36 +46,71 @@ const MainLayout = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
-  const navigation = [
-    { name: 'MAIN' },
-    { name: 'Dashboard', href: '/dashboard', icon: FiHome },
-    { name: 'DATA' },
-    { name: 'New Analysis', href: '/analysis/create', icon: FiUploadCloud },
-    { name: 'Datasets', href: '/datasets', icon: FiList },
-    { name: 'History', href: '/datasets/history', icon: FiClock },
-    { name: 'DATA ENGINEERING' },
-    { name: 'Validation', href: '/data-engineering/validation', icon: FiCheckCircle },
-    { name: 'Cleaning', href: '/data-engineering/cleaning', icon: FiFilter },
-    { name: 'Missing Values', href: '/data-engineering/missing-values', icon: FiAlertCircle },
-    { name: 'Duplicates', href: '/data-engineering/duplicates', icon: FiCopy },
-    { name: 'Readiness', href: '/data-engineering/readiness', icon: FiActivity },
-    { name: 'Statistics', href: '/data-engineering/statistics', icon: FiBarChart2 },
-    { name: 'AI INTELLIGENCE' },
-    { name: 'Schema Mapper', href: '/ai/schema-mapper', icon: FiZap },
-    { name: 'Self-Healing', href: '/ai/self-healing', icon: FiTool },
-    { name: 'Model Selector', href: '/ai/model-selector', icon: FiCpu },
-    { name: 'Drift Detector', href: '/ai/drift-detector', icon: FiRefreshCw },
-    { name: 'MACHINE LEARNING' },
-    { name: 'Analytics', href: '/ml/analytics', icon: FiPieChart },
-    { name: 'Feature Engineering', href: '/ml/feature-engineering', icon: FiSliders },
-    { name: 'Segmentation', href: '/ml/segmentation', icon: FiLayers },
-    { name: 'Prediction', href: '/ml/prediction', icon: FiTarget },
-    { name: 'Risk Score', href: '/ml/risk-score', icon: FiAlertTriangle },
-    { name: 'Evaluation', href: '/ml/evaluation', icon: FiAward },
+  const adminNavigation = [
+    // ── ADMIN SUITE ───────────────────────────────────────────────────────
+    { name: 'ADMINISTRATION' },
+    { name: 'Control Center',      href: '/admin/control-center',         icon: FiShield },
+    { name: 'Approval Center',     href: '/retention/approvals',         icon: FiCheckCircle },
+    { name: 'Customer Outreach',   href: '/retention/outreach',          icon: FiSend },
+
+    // ── OVERSIGHT & METRICS ──────────────────────────────────────────────
+    { name: 'SYSTEM OVERSIGHT' },
+    { name: 'Outcomes & ROI',      href: '/retention/outcomes',          icon: FiAward },
+
+    // ── AI & AUTOMATION GOVERNANCE ───────────────────────────────────────
+    { name: 'AGENT & AUTOMATION' },
+    { name: 'Agent Activity',      href: '/retention/agent',             icon: FiCpu },
+    { name: 'Automation Rules',    href: '/retention/automation',        icon: FiZap },
+
+    // ── ADVANCED INTELLIGENCE ────────────────────────────────────────────
+    { name: 'INTELLIGENCE' },
+    { name: 'Review Center',       href: '/intelligence/optimization',   icon: FiCpu },
+    { name: 'Model Review',        href: '/intelligence/model-review',   icon: FiLayers },
+
+    // ── DATA MANAGEMENT ──────────────────────────────────────────────────
+    { name: 'DATA REPOSITORY' },
+    { name: 'Datasets',            href: '/datasets',                    icon: FiList },
+    { name: 'New Analysis',        href: '/analysis/create',             icon: FiUploadCloud },
+    { name: 'History',             href: '/datasets/history',            icon: FiClock },
+
+    // ── ACCOUNT ──────────────────────────────────────────────────────────
     { name: 'ACCOUNT' },
-    { name: 'Profile', href: '/profile', icon: FiUser },
-    { name: 'Settings', href: '/settings', icon: FiSettings },
+    { name: 'Profile',             href: '/profile',                      icon: FiUser },
+    { name: 'Settings',            href: '/settings',                     icon: FiSettings },
   ];
+
+  const userNavigation = [
+    // ── WORKSPACE ────────────────────────────────────────────────────────
+    { name: 'WORKSPACE' },
+    { name: 'Dashboard',           href: '/dashboard',                   icon: FiHome },
+
+    // ── DATA & ANALYSIS ──────────────────────────────────────────────────
+    { name: 'MY DATA' },
+    { name: 'New Analysis',        href: '/analysis/create',             icon: FiUploadCloud },
+    { name: 'My Datasets',         href: '/datasets',                    icon: FiList },
+    { name: 'History',             href: '/datasets/history',            icon: FiClock },
+
+    // ── RETENTION WORKFLOW ───────────────────────────────────────────────
+    { name: 'RETENTION' },
+    { name: 'Recommendations',     href: '/retention/actions',           icon: FiTarget },
+    { name: 'Customer Outreach',   href: '/retention/outreach',          icon: FiSend },
+    { name: 'Approval Center',     href: '/retention/approvals',         icon: FiCheckCircle },
+    { name: 'What-If Analysis',    href: '/retention/what-if',           icon: FiSliders },
+    { name: 'Campaigns',           href: '/retention/campaigns',         icon: FiLayers },
+
+    // ── INTELLIGENCE ─────────────────────────────────────────────────────
+    { name: 'INTELLIGENCE' },
+    { name: 'Segmentation',        href: '/ml/segmentation',             icon: FiLayers },
+    { name: 'Experiments',         href: '/intelligence/experiments',    icon: FiCompass },
+    { name: 'Retention Overview',  href: '/retention/dashboard',         icon: FiShield },
+
+    // ── ACCOUNT ──────────────────────────────────────────────────────────
+    { name: 'ACCOUNT' },
+    { name: 'Profile',             href: '/profile',                      icon: FiUser },
+    { name: 'Settings',            href: '/settings',                     icon: FiSettings },
+  ];
+
+  const navigation = user?.role === 'admin' ? adminNavigation : userNavigation;
 
   const handleLogout = async () => {
     await logout();
@@ -95,16 +133,27 @@ const MainLayout = () => {
         <div className="h-16 flex items-center justify-between px-4 bg-slate-950 border-b border-slate-800">
           {!isCollapsed && (
             <div className="flex items-center space-x-2 overflow-hidden">
-              <div className="w-8 h-8 bg-primary-600 rounded-md flex items-center justify-center">
-                <FiDatabase className="h-5 w-5 text-white" />
+              <div className={`w-8 h-8 rounded-md flex items-center justify-center ${
+                user?.role === 'admin' ? 'bg-purple-600' : 'bg-primary-600'
+              }`}>
+                {user?.role === 'admin' ? <FiShield className="h-5 w-5 text-white" /> : <FiDatabase className="h-5 w-5 text-white" />}
               </div>
-              <span className="text-white font-bold text-lg whitespace-nowrap tracking-tight">RetentionIQ</span>
+              <div className="flex flex-col">
+                <span className="text-white font-bold text-base leading-none tracking-tight">RetentionIQ</span>
+                <span className={`text-[10px] font-extrabold uppercase tracking-wider mt-0.5 ${
+                  user?.role === 'admin' ? 'text-purple-400' : 'text-slate-400'
+                }`}>
+                  {user?.role === 'admin' ? 'Admin Portal' : 'User Workspace'}
+                </span>
+              </div>
             </div>
           )}
           {isCollapsed && (
             <div className="w-full flex justify-center">
-              <div className="w-8 h-8 bg-primary-600 rounded-md flex items-center justify-center">
-                <FiDatabase className="h-5 w-5 text-white" />
+              <div className={`w-8 h-8 rounded-md flex items-center justify-center ${
+                user?.role === 'admin' ? 'bg-purple-600' : 'bg-primary-600'
+              }`}>
+                {user?.role === 'admin' ? <FiShield className="h-5 w-5 text-white" /> : <FiDatabase className="h-5 w-5 text-white" />}
               </div>
             </div>
           )}
@@ -113,6 +162,9 @@ const MainLayout = () => {
         <div className="flex-1 overflow-y-auto py-4 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
           <nav className="px-3 space-y-1">
             {navigation.map((item, index) => {
+              // Hide admin-only items from non-admins
+              if (item.adminOnly && user?.role !== 'admin') return null;
+
               if (!item.icon) {
                 if (isCollapsed) return <div key={index} className="h-8" />;
                 return (
@@ -218,17 +270,32 @@ const MainLayout = () => {
             <Dropdown
               trigger={
                 <div className="flex items-center space-x-3 cursor-pointer p-1 pr-2 rounded-full hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
-                  <div className="h-8 w-8 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-sm">
-                    {user?.fullName?.charAt(0) || 'U'}
+                  <div className={`h-8 w-8 rounded-full flex items-center justify-center font-bold text-sm ${
+                    user?.role === 'admin'
+                      ? 'bg-purple-600 text-white shadow-xs'
+                      : 'bg-primary-100 text-primary-700'
+                  }`}>
+                    {user?.role === 'admin' ? '👑' : (user?.fullName?.charAt(0) || 'U')}
                   </div>
                   <div className="hidden md:block text-left">
-                    <p className="text-sm font-medium text-slate-700 leading-tight">{user?.fullName}</p>
-                    <p className="text-xs text-slate-500 leading-tight">{user?.role}</p>
+                    <p className="text-sm font-semibold text-slate-800 leading-tight flex items-center gap-1.5">
+                      {user?.fullName}
+                      {user?.role === 'admin' && (
+                        <span className="text-[10px] font-extrabold uppercase px-1.5 py-0.2 bg-purple-100 text-purple-700 rounded-sm">
+                          Admin
+                        </span>
+                      )}
+                    </p>
+                    <p className="text-xs text-slate-500 leading-tight capitalize">{user?.role || 'user'}</p>
                   </div>
                   <FiChevronDown className="hidden md:block h-4 w-4 text-slate-400" />
                 </div>
               }
               items={[
+                ...(user?.role === 'admin' ? [
+                  { label: 'Admin Control Center', icon: <FiShield className="text-purple-600" />, onClick: () => navigate('/admin/control-center') },
+                  { divider: true }
+                ] : []),
                 { label: 'Your Profile', icon: <FiUser />, onClick: () => navigate('/profile') },
                 { label: 'Settings', icon: <FiSettings />, onClick: () => navigate('/settings') },
                 { divider: true },

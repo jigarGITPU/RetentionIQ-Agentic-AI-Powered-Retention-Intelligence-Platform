@@ -17,7 +17,7 @@ class SegmentationEngine:
             features = features.drop(columns=[target_col])
             
         for col in features.columns:
-            if features[col].dtype == 'object':
+            if not pd.api.types.is_numeric_dtype(features[col]):
                 le = LabelEncoder()
                 features[col] = le.fit_transform(features[col].astype(str))
                 

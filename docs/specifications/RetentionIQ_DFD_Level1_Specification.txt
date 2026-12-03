@@ -1,0 +1,131 @@
+RETENTIONIQ - DFD LEVEL 1 SPECIFICATION
+========================================
+
+
+EXTERNAL ENTITIES
+-----------------
+E1 - User / Analyst
+E2 - Administrator
+E3 - HR Specialist
+E4 - ML Engine (Python Service)
+E5 - Email Service
+
+
+PROCESSES
+---------
+1.0 - Authentication & User Management
+2.0 - Dataset Management
+3.0 - Data Processing & Quality Analysis
+4.0 - Feature Engineering, Analytics & ML Pipeline
+5.0 - XAI & Recommendation Generation
+6.0 - Policy & Approval Management
+7.0 - Agent Investigation & Customer Outreach
+8.0 - Automation Engine
+9.0 - Outcome Tracking, ROI & Intelligence
+
+
+DATA STORES
+-----------
+D1 - Users
+D2 - Datasets
+D3 - Risk Reports
+D4 - Recommendations
+D5 - Approval Requests
+D6 - Retention Actions
+D7 - Agent Runs
+D8 - Automation Rules
+D9 - Intervention Outcomes
+
+
+DATA FLOWS (ARROWS)
+-------------------
+
+--- Process 1.0 Authentication & User Management ---
+E1 (User)          -->  1.0   :  Login / Registration Data
+E2 (Admin)         -->  1.0   :  OTP Approval Decision
+1.0                -->  D1    :  User Record
+D1                 -->  1.0   :  User Profile
+1.0                -->  E1    :  Auth Token
+1.0                -->  E5    :  OTP Email Request
+
+--- Process 2.0 Dataset Management ---
+E1 (User)          -->  2.0   :  Dataset File + Metadata
+E3 (HR Specialist) -->  2.0   :  Employee Dataset File
+2.0                -->  D2    :  Dataset Record
+
+--- Process 3.0 Data Processing & Quality Analysis ---
+D2                 -->  3.0   :  Raw Dataset Reference
+3.0                -->  E4    :  Schema Mapping Request
+E4                 -->  3.0   :  Schema Mapping Result
+3.0                -->  D2    :  Pipeline Status Update
+
+--- Process 4.0 Feature Engineering, Analytics & ML Pipeline ---
+D2                 -->  4.0   :  Cleaned Dataset Reference
+4.0                -->  E4    :  Feature Engineering + Predict Request
+E4                 -->  4.0   :  Predictions + Risk Scores
+4.0                -->  D3    :  Risk Report
+
+--- Process 5.0 XAI & Recommendation Generation ---
+D3                 -->  5.0   :  Risk Scores + Entity Data
+5.0                -->  E4    :  SHAP / LIME Request
+E4                 -->  5.0   :  SHAP Feature Importance
+5.0                -->  D4    :  Retention Recommendation
+
+--- Process 6.0 Policy & Approval Management ---
+D4                 -->  6.0   :  Recommendation Details
+E1 (User)          -->  6.0   :  Approval Decision
+E3 (HR Specialist) -->  6.0   :  HR Approval Decision
+6.0                -->  D5    :  Approval Request Record
+6.0                -->  D6    :  Authorized Retention Action
+
+--- Process 7.0 Agent Investigation & Customer Outreach ---
+E1 (User)          -->  7.0   :  Agent Investigation Trigger
+D5                 -->  7.0   :  Approve / Execute
+7.0                -->  E4    :  SHAP Evidence Request
+7.0                -->  E5    :  Outreach Email Request
+E5                 -->  7.0   :  Email Delivery Status
+7.0                -->  D7    :  Agent Run Trace
+7.0                -->  D6    :  Retention Action Record
+
+--- Process 8.0 Automation Engine ---
+D8                 -->  8.0   :  Active Rule Conditions
+8.0                -->  D3    :  Risk Score Query
+8.0                -->  D6    :  Auto-triggered Action
+
+--- Process 9.0 Outcome Tracking, ROI & Intelligence ---
+D6                 -->  9.0   :  Action Records for Observation
+E1 (User)          -->  9.0   :  Observed Outcome Data
+9.0                -->  D9    :  Outcome + ROI Record
+D9                 -->  9.0   :  Aggregated Outcome Data
+9.0                -->  E1    :  ROI Report + Outcome Summary
+
+
+LAYOUT SUGGESTION
+-----------------
+Top Row    :  E1 (top-left)   E2 (top-left)   E3 (bottom-left)   E4 (top-right)   E5 (right)
+Row 1      :  1.0  -->  2.0  -->  3.0  -->  4.0
+Below Row1 :  D1       D2         D2           D3
+Row 2      :                             5.0 (reads D3, writes D4)
+Below Row2 :                             D4
+Row 3      :              6.0 (reads D4, gets decision from E1/E3, writes D5 and D6)
+Below Row3 :              D5
+Row 4      :  7.0 (triggered by E1, reads D5, writes D6 and D7)
+             8.0 (reads D8, reads D3, writes D6)
+Below Row4 :  D6   D7   D8
+Row 5      :  9.0 (reads D6, writes D9, output to E1)
+Below Row5 :  D9
+
+
+DFD NOTATION REMINDER
+----------------------
+External Entity  =  Rectangle (square corners)
+Process          =  Circle or rounded rectangle with number
+Data Store       =  Open-ended rectangle (two horizontal lines)
+Arrow            =  Directional line with label on it
+
+IMPORTANT RULES
+---------------
+- Every arrow must have a label
+- No process connects directly to another process (must go through a data store or external entity)
+- External entities stay at the outer edges of the diagram
+- All arrows going to/from E4 (ML Engine) represent calls to the Python ML microservice

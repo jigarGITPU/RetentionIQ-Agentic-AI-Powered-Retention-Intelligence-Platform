@@ -1,0 +1,14 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://localhost:5173",
+      "localStorage": [
+        {
+          "name": "token",
+          "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhYmQwOGFlODVhNjY0MTc3NWQwNWUwZCIsInJvbGUiOiJ1c2VyIiwib3JnYW5pemF0aW9uSWQiOiJkZWZhdWx0X29yZyIsImlhdCI6MTc5MDc3MzQyMiwiZXhwIjoxNzkxMzc4MjIyfQ.ZCd72GJlAUf7ULy1ITE84KQHAamz4fnzRnI4_bwDrDo"
+        }
+      ]
+    }
+  ]
+}

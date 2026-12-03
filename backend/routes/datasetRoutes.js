@@ -7,7 +7,9 @@ const {
   downloadDataset,
   getDatasetHistory,
   getDatasetStats,
-  exportReport
+  exportReport,
+  getPipelineStatus,
+  triggerPipeline
 } = require('../controllers/datasetController');
 
 const { protect } = require('../middleware/auth');
@@ -26,6 +28,8 @@ router.get('/stats', getDatasetStats);
 router.get('/:id', getDataset);
 router.delete('/:id', deleteDataset);
 router.get('/:id/download', downloadDataset);
+router.get('/:id/pipeline-status', getPipelineStatus);
+router.post('/:id/run-pipeline', triggerPipeline);
 router.get('/:id/export/:module', exportReport);
 
 module.exports = router;

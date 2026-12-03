@@ -13,7 +13,11 @@ import AuthLayout from './layouts/AuthLayout'
 import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
+import VerifyOtpPage from './pages/auth/VerifyOtpPage'
 import ProfilePage from './pages/auth/ProfilePage'
+
+// Admin Pages
+import AdminControlCenterPage from './pages/admin/AdminControlCenterPage'
 
 // Dashboard
 import DashboardPage from './pages/dashboard/DashboardPage'
@@ -51,6 +55,25 @@ import PredictionPage from './pages/ml/PredictionPage'
 import RiskScorePage from './pages/ml/RiskScorePage'
 import ModelEvaluationPage from './pages/ml/ModelEvaluationPage'
 
+// Retention Action Layer Pages
+import RetentionDashboardPage from './pages/retention/RetentionDashboardPage'
+import RetentionActionCenterPage from './pages/retention/RetentionActionCenterPage'
+import EntityDetailPage from './pages/retention/EntityDetailPage'
+import CampaignsPage from './pages/retention/CampaignsPage'
+import CampaignDetailPage from './pages/retention/CampaignDetailPage'
+import WhatIfAnalysisPage from './pages/retention/WhatIfAnalysisPage'
+import ApprovalCenterPage from './pages/retention/ApprovalCenterPage'
+import AgentActivityPage from './pages/retention/AgentActivityPage'
+import AutomationPage from './pages/retention/AutomationPage'
+import AutomationActivityPage from './pages/retention/AutomationActivityPage'
+import OutcomesPage from './pages/retention/OutcomesPage'
+import OptimizationPage from './pages/retention/OptimizationPage'
+import ModelReviewPage from './pages/retention/ModelReviewPage'
+import ExperimentsPage from './pages/retention/ExperimentsPage'
+import DriftMonitoringPage from './pages/retention/DriftMonitoringPage'
+import CustomerOutreachPage from './pages/retention/CustomerOutreachPage'
+
+
 function App() {
   return (
     <ToastProvider>
@@ -62,6 +85,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="/verify-otp" element={<VerifyOtpPage />} />
           </Route>
 
           {/* Protected Routes */}
@@ -70,6 +94,10 @@ function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
+
+            {/* Admin Control Center Routes */}
+            <Route path="/admin/control-center" element={<AdminControlCenterPage />} />
+            <Route path="/admin/demo" element={<Navigate to="/admin/control-center" replace />} />
             
             {/* Dataset Routes */}
             <Route path="/datasets" element={<DatasetListPage />} />
@@ -99,6 +127,27 @@ function App() {
             <Route path="/ml/prediction" element={<PredictionPage />} />
             <Route path="/ml/risk-score" element={<RiskScorePage />} />
             <Route path="/ml/evaluation" element={<ModelEvaluationPage />} />
+
+            {/* Retention Action Layer Routes */}
+            <Route path="/retention/outcomes" element={<OutcomesPage />} />
+            <Route path="/retention/dashboard" element={<RetentionDashboardPage />} />
+            <Route path="/retention/actions" element={<RetentionActionCenterPage />} />
+            <Route path="/retention/approvals" element={<ApprovalCenterPage />} />
+            <Route path="/retention/agent" element={<AgentActivityPage />} />
+            <Route path="/retention/automation" element={<AutomationPage />} />
+            <Route path="/retention/automation/activity" element={<AutomationActivityPage />} />
+            <Route path="/retention/entity/:datasetId/:entityId" element={<EntityDetailPage />} />
+
+            <Route path="/retention/campaigns" element={<CampaignsPage />} />
+            <Route path="/retention/campaigns/:campaignId" element={<CampaignDetailPage />} />
+            <Route path="/retention/what-if" element={<WhatIfAnalysisPage />} />
+            <Route path="/retention/outreach" element={<CustomerOutreachPage />} />
+
+            {/* Advanced Intelligence & Controlled Optimization */}
+            <Route path="/intelligence/optimization" element={<OptimizationPage />} />
+            <Route path="/intelligence/model-review" element={<ModelReviewPage />} />
+            <Route path="/intelligence/experiments" element={<ExperimentsPage />} />
+            <Route path="/intelligence/drift-monitoring" element={<DriftMonitoringPage />} />
           </Route>
 
           {/* 404 */}

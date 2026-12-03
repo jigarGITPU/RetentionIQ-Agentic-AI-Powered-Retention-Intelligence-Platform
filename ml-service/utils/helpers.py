@@ -25,8 +25,8 @@ def round_number(val, decimals=4):
 
 def get_target_column(df: pd.DataFrame, retention_type: str) -> str:
     target_candidates = {
-        'customer': ['Churn', 'churn', 'CHURN', 'ChurnLabel', 'Churn_Label'],
-        'employee': ['Attrition', 'attrition', 'ATTRITION', 'Status']
+        'customer': ['Churn', 'churn', 'CHURN', 'ChurnLabel', 'Churn_Label', 'Exited', 'exited', 'Left', 'left'],
+        'employee': ['Attrition', 'attrition', 'ATTRITION', 'Status', 'Left', 'left']
     }
     
     retention_type = str(retention_type).lower()

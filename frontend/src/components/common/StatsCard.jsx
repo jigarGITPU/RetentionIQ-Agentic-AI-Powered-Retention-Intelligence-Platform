@@ -1,5 +1,20 @@
+import React, { isValidElement } from 'react';
 import { classNames } from '../../utils/helpers';
 import { FiTrendingUp, FiTrendingDown } from 'react-icons/fi';
+
+const renderIcon = (icon, defaultClass) => {
+  if (!icon) return null;
+  if (isValidElement(icon)) {
+    return React.cloneElement(icon, {
+      className: classNames(defaultClass, icon.props?.className)
+    });
+  }
+  if (typeof icon === 'function' || typeof icon === 'object') {
+    const IconComponent = icon;
+    return <IconComponent className={defaultClass} />;
+  }
+  return null;
+};
 
 const StatsCard = ({ 
   title, 
@@ -8,6 +23,8 @@ const StatsCard = ({
   isPositiveChange, 
   icon: Icon,
   accentColor = 'primary', // primary, success, warning, danger, neutral
+  color,
+  subtitle,
   className 
 }) => {
   
@@ -17,6 +34,7 @@ const StatsCard = ({
     warning: 'bg-warning-50 text-warning-600',
     danger: 'bg-danger-50 text-danger-600',
     neutral: 'bg-slate-50 text-slate-600',
+    info: 'bg-blue-50 text-blue-600',
     blue: 'bg-blue-50 text-blue-600',
     purple: 'bg-purple-50 text-purple-600',
     emerald: 'bg-emerald-50 text-emerald-600',
@@ -25,7 +43,8 @@ const StatsCard = ({
     teal: 'bg-teal-50 text-teal-600',
   };
 
-  const iconBg = accentColors[accentColor] || accentColors.primary;
+  const effectiveColor = color || accentColor || 'primary';
+  const iconBg = accentColors[effectiveColor] || accentColors.primary;
 
   return (
     <div className={classNames('bg-white rounded-lg border border-slate-200 shadow-sm p-6 hover:shadow-md transition-shadow', className)}>
@@ -33,10 +52,11 @@ const StatsCard = ({
         <div>
           <p className="text-sm font-medium text-slate-500 truncate">{title}</p>
           <p className="mt-2 text-3xl font-semibold text-slate-900">{value}</p>
+          {subtitle && <p className="mt-1 text-xs text-slate-400">{subtitle}</p>}
         </div>
         {Icon && (
           <div className={classNames('p-3 rounded-lg', iconBg)}>
-            <Icon className="h-6 w-6" />
+            {renderIcon(Icon, "h-6 w-6")}
           </div>
         )}
       </div>

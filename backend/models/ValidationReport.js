@@ -40,7 +40,8 @@ const ValidationReportSchema = new mongoose.Schema({
     totalExecutionTimeMs: { type: Number, default: 0 }
   }
 }, {
-  timestamps: true
+  timestamps: true,
+  suppressReservedKeysWarning: true
 });
 
 module.exports = mongoose.model('ValidationReport', ValidationReportSchema);

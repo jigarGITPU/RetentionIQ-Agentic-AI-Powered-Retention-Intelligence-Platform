@@ -23,10 +23,11 @@ exports.runSegmentation = asyncHandler(async (req, res) => {
 
     let mlData = {};
     try {
+      const requestedClusters = parseInt(req.body.clusters || req.body.n_clusters || req.body.nClusters) || null;
       const result = await callMLService('/api/segmentation/run', {
         file_path: dataset.filePath,
         retention_type: dataset.retentionType || 'customer',
-        n_clusters: req.body.n_clusters || 3
+        n_clusters: requestedClusters
       });
       mlData = result.data || result || {};
     } catch (mlErr) {
